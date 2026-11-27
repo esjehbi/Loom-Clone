@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Canopy</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <main class="auth">
+    <form class="auth-card" id="form">
+      <span class="brand"><span class="brand-mark"></span>Canopy</span>
+      <h1 id="title">Welcome back</h1>
+      <p id="sub">Enter your password to open your library.</p>
+      <label class="field"><span>Password</span>
+        <input class="input" id="pw" type="password" autocomplete="current-password" required minlength="1" autofocus>
+      </label>
+      <label class="field" id="confirmField" hidden><span>Confirm password</span>
+        <input class="input" id="pw2" type="password" autocomplete="new-password">
+      </label>
+      <div class="error" id="err" role="alert"></div>
+      <button class="btn primary lg" id="go" type="submit">Sign in</button>
+    </form>
+  </main>
+  <script type="module">
+    import { $, api } from '/js/common.js';
+    const me = await api('/api/me');
+    if (me.owner) location.replace('/');
+    const setup = !me.setup;
+    if (setup) {
+      $('#title').textContent = 'Set up Canopy';
+      $('#sub').textContent = 'Choose a password. You will use it to open your library; people you share videos with never need it.';
+      $('#confirmField').hidden = false;
+      $('#pw').autocomplete = 'new-password';
+      $('#pw').minLength = 8;
+      $('#go').textContent = 'Create my library';
+    }
+    $('#form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('#err').textContent = '';
+      const password = $('#pw').value;
+      if (setup && password !== $('#pw2').value) { $('#err').textContent = 'Passwords do not match'; return; }
+      try {
+        await api(setup ? '/api/setup' : '/api/login', { method: 'POST', body: { password } });
+        location.replace('/');
+      } catch (err) { $('#err').textContent = err.message; }
+    });
+  </script>
+</body>
+</html>

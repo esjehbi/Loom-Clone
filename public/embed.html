@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canopy video</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="embed">
+  <script type="module">
+    import { api, h } from '/js/common.js';
+    import { createPlayer } from '/js/player.js';
+    const id = location.pathname.split('/').pop();
+    const msg = (text) => document.body.append(h('div.lock', { style: 'color:#fff' }, h('div', { style: 'text-align:center' }, h('p', null, text), h('a.btn.primary', { href: `/s/${id}`, target: '_blank', rel: 'noopener' }, 'Open video'))));
+    try {
+      const data = await api(`/api/watch/${id}`);
+      if (data.locked) msg('This video is password protected.');
+      else {
+        document.title = data.video.title;
+        const player = createPlayer(data.video);
+        player.setMarkers([], data.video.reactions);
+        document.body.append(player.el);
+        if (!data.owner) api(`/api/watch/${id}/view`, { method: 'POST', body: {} }).catch(() => {});
+      }
+    } catch { msg('This video is unavailable.'); }
+  </script>
+</body>
+</html>

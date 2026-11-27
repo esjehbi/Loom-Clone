@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New recording · Canopy</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="rec-page">
+    <header class="rec-top">
+      <a class="brand" href="/"><span class="brand-mark"></span>Canopy</a>
+      <a class="btn ghost" href="/" id="backBtn">Back to library</a>
+    </header>
+    <div class="rec-wrap">
+      <section>
+        <div class="stage" id="stage">
+          <div class="placeholder" id="placeholder"></div>
+          <video id="camPreview" autoplay muted playsinline hidden style="transform:scaleX(-1)"></video>
+          <video id="screenPreview" autoplay muted playsinline hidden></video>
+          <canvas id="canvas" hidden></canvas>
+          <div class="rec-status" id="status" hidden><span class="rec-dot"></span><span id="clock">0:00</span></div>
+          <div class="live-caption" id="liveCaption" hidden></div>
+          <div class="countdown" id="countdown" hidden></div>
+        </div>
+        <p class="hint" id="stageHint" style="color:#86a595;margin:10px 4px 0"></p>
+      </section>
+
+      <aside class="panel">
+        <div id="notice" class="notice" hidden></div>
+
+        <!-- setup -->
+        <div id="setup">
+          <h2>What do you want to record?</h2>
+          <div class="seg" id="modeSeg" role="group" aria-label="Recording mode">
+            <button data-mode="both" aria-pressed="true"></button>
+            <button data-mode="screen" aria-pressed="false"></button>
+            <button data-mode="cam" aria-pressed="false"></button>
+          </div>
+          <hr>
+          <label class="field" id="camField"><span>Camera</span><select class="input" id="camSel"></select></label>
+          <label class="field"><span>Microphone</span><select class="input" id="micSel"></select>
+            <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+          </label>
+          <label class="field" id="sizeField"><span>Camera bubble size</span>
+            <select class="input" id="bubbleSize"><option value="0.16">Small</option><option value="0.22" selected>Medium</option><option value="0.3">Large</option></select>
+          </label>
+          <label class="field"><span>Quality</span>
+            <select class="input" id="quality"><option value="720">720p HD</option><option value="1080" selected>1080p Full HD</option></select>
+          </label>
+          <label class="switch" id="sysAudioRow"><span>Include system / tab audio</span><input type="checkbox" id="sysAudio" checked></label>
+          <label class="switch"><span>3-second countdown</span><input type="checkbox" id="useCountdown" checked></label>
+          <label class="switch" id="captionRow"><span>Live transcript <span class="hint">(browser speech service)</span></span><input type="checkbox" id="useCaptions"></label>
+          <div class="rec-actions"><button class="btn record lg" id="startBtn">Start recording</button></div>
+        </div>
+
+        <!-- recording -->
+        <div id="live" hidden>
+          <h2 id="liveTitle">Recording</h2>
+          <p class="hint" id="liveHint">Switch to whatever you are sharing. Come back here — or use your browser’s “Stop sharing” button — to finish.</p>
+          <label class="switch"><span>Microphone on</span><input type="checkbox" id="micOn" checked></label>
+          <div class="meter" aria-hidden="true"><i id="meter2"></i></div>
+          <div class="rec-actions">
+            <button class="btn" id="pauseBtn">Pause</button>
+            <button class="btn record" id="stopBtn">Finish</button>
+          </div>
+          <div class="rec-actions">
+            <button class="btn sm" id="popBtn" hidden>Float controls</button>
+            <button class="btn sm" id="restartBtn">Restart</button>
+            <button class="btn sm" id="cancelBtn">Cancel</button>
+          </div>
+        </div>
+
+        <!-- saving -->
+        <div id="saving" hidden>
+          <h2 id="savingTitle">Saving your recording…</h2>
+          <label class="field"><span>Title</span><input class="input" id="titleInput" maxlength="200"></label>
+          <div class="progress" style="background:#072b1f"><i id="upFill"></i></div>
+          <p class="hint" id="savingHint" style="margin-top:10px">Uploading — keep this tab open.</p>
+          <div class="rec-actions" id="failActions" hidden>
+            <button class="btn primary" id="retryBtn">Retry upload</button>
+            <button class="btn" id="saveLocalBtn">Save file to computer</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script type="module" src="/js/record.js"></script>
+</body>
+</html>

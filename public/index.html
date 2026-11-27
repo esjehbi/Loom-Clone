@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library · Canopy</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <nav class="side" id="side" aria-label="Library"></nav>
+    <main class="main">
+      <div class="topbar">
+        <h1 id="heading">Library</h1>
+        <label class="search"><span id="searchIcon"></span><input class="input" id="search" type="search" placeholder="Search videos" aria-label="Search videos"></label>
+        <button class="btn" id="uploadBtn"></button>
+        <a class="btn record" href="/record"></a>
+        <input type="file" id="file" accept="video/webm,video/mp4,video/quicktime,.webm,.mp4,.mov" hidden>
+      </div>
+      <div id="content"></div>
+    </main>
+  </div>
+  <script type="module" src="/js/library.js"></script>
+</body>
+</html>
